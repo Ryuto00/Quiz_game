@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>เกมตอบคำถาม</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-image: url('/images/129926.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    #joinScreen, #gameScreen, #waitingScoreBoard {
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 20px;
+      max-width: 600px;
+      margin: 80px auto;
+      border-radius: 10px;
+    }
+
+    #selectTeamText {
+      font-size: 40px;
+      font-weight: bold;
+      text-align: center;
+      color: navy;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+
+    .team-buttons button {
+      margin: 40px;
+      padding: 40px 50px;
+      font-size: 50px;
+      border-radius: 10px;
+      background-color: navy;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .team-buttons button:hover {
+      background-color: darkred;
+    }
+
+    #questionBox {
+      background-color: rgba(255, 255, 255, 0.95);
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    #questionText {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    #questionImage {
+      max-width: 100%;
+      display: none;
+      margin: 10px 0;
+    }
+
+    #answers {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    #answers button {
+      font-size: 20px;
+      padding: 15px 30px;
+      width: 80%;
+      border-radius: 10px;
+      background-color: navy;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    #answers button:hover {
+      background-color: darkred;
+    }
+
+    #scoreBoard {
+      margin-top: 20px;
+      background-color: rgba(255, 255, 255, 0.85);
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    #stealSelect {
+      margin-top: 10px;
+    }
+
+    #waitingScoreBoard {
+      display: none;
+    }
+
+    #rankingList {
+      list-style: none;
+      padding: 0;
+      font-size: 20px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1 style="text-align: center; color: navy;">Taiwan Quiz Game</h1>
+
+  <!-- หน้าจอเลือกทีม -->
+  <div id="joinScreen">
+    <p id="selectTeamText">เลือกทีม:</p>
+    <div class="team-buttons">
+      <button onclick="joinTeam('A')">ทีม A</button>
+      <button onclick="joinTeam('B')">ทีม B</button>
+      <button onclick="joinTeam('C')">ทีม C</button>
+      <button onclick="joinTeam('D')">ทีม D</button>
+    </div>
+  </div>
+
+  <!-- หน้าจอเกม -->
+  <div id="gameScreen" style="display:none;">
+    <div id="questionBox">
+      <p id="questionText"></p>
+      <img id="questionImage">
+      <p id="timer" style="font-weight: bold; color: red;"></p>
+      <div id="answers"></div>
+      <p id="result"></p>
+    </div>
+
+    <div id="scoreBoard">
+      <p><strong>คะแนน:</strong> ทีม A = 0, ทีม B = 0, ทีม C = 0, ทีม D = 0</p>
+      <ul id="rankingList"></ul>
+    </div>
+
+    <!-- ปุ่มสุ่มตัดคะแนนทีมอื่น -->
+    <button id="stealBtn" style="display:none;" onclick="steal()">ตัดแต้มทีมตรงข้ามแบบสุ่ม</button>
+
+    <!-- dropdown เลือกทีมเพื่อตัดคะแนน -->
+    <div id="stealSelect" style="display:none;">
+      <p>เลือกทีมที่จะตัดคะแนน:</p>
+      <select id="targetTeam">
+        <option value="A">ทีม A</option>
+        <option value="B">ทีม B</option>
+        <option value="C">ทีม C</option>
+        <option value="D">ทีม D</option>
+      </select>
+      <button onclick="stealTarget()">ใช้สิทธิ์ตัดคะแนน</button>
+    </div>
+  </div>
+
+  <!-- ตารางคะแนนสำหรับผู้เลือกทีมไม่ได้ -->
+  <div id="waitingScoreBoard">
+    <h2 style="text-align:center; color: darkgreen;">ตารางคะแนนขณะนี้</h2>
+    <ul id="rankingList" style="list-style: none; padding: 0; font-size: 20px; text-align: center;"></ul>
+  </div>
+
+  <!-- Socket.IO และ client.js -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
